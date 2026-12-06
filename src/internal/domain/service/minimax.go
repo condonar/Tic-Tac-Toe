@@ -1,7 +1,5 @@
 package service
 
-import "tictactoe/internal/domain/models"
-
 func copyBoard(src [][]int) [][]int {
 	dst := make([][]int, len(src))
 	for i := range src {
@@ -13,10 +11,10 @@ func copyBoard(src [][]int) [][]int {
 
 func minimax(board [][]int, isMaximizing bool) int {
 	w := winner(board)
-	if w == models.PlayerO {
+	if w == PlayerO {
 		return 1
 	}
-	if w == models.PlayerX {
+	if w == PlayerX {
 		return -1
 	}
 	if !hasEmptyCell(board) {
@@ -25,14 +23,14 @@ func minimax(board [][]int, isMaximizing bool) int {
 
 	if isMaximizing {
 		best := -2
-		for r := 0; r < models.BoardSize; r++ {
-			for c := 0; c < models.BoardSize; c++ {
-				if board[r][c] != models.Empty {
+		for r := 0; r < BoardSize; r++ {
+			for c := 0; c < BoardSize; c++ {
+				if board[r][c] != Empty {
 					continue
 				}
-				board[r][c] = models.PlayerO
+				board[r][c] = PlayerO
 				score := minimax(board, false)
-				board[r][c] = models.Empty
+				board[r][c] = Empty
 				if score > best {
 					best = score
 				}
@@ -42,14 +40,14 @@ func minimax(board [][]int, isMaximizing bool) int {
 	}
 
 	best := 2
-	for r := 0; r < models.BoardSize; r++ {
-		for c := 0; c < models.BoardSize; c++ {
-			if board[r][c] != models.Empty {
+	for r := 0; r < BoardSize; r++ {
+		for c := 0; c < BoardSize; c++ {
+			if board[r][c] != Empty {
 				continue
 			}
-			board[r][c] = models.PlayerX
+			board[r][c] = PlayerX
 			score := minimax(board, true)
-			board[r][c] = models.Empty
+			board[r][c] = Empty
 			if score < best {
 				best = score
 			}
@@ -59,9 +57,9 @@ func minimax(board [][]int, isMaximizing bool) int {
 }
 
 func hasEmptyCell(board [][]int) bool {
-	for r := 0; r < models.BoardSize; r++ {
-		for c := 0; c < models.BoardSize; c++ {
-			if board[r][c] == models.Empty {
+	for r := 0; r < BoardSize; r++ {
+		for c := 0; c < BoardSize; c++ {
+			if board[r][c] == Empty {
 				return true
 			}
 		}
@@ -70,11 +68,11 @@ func hasEmptyCell(board [][]int) bool {
 }
 
 func isValidShape(board [][]int) bool {
-	if len(board) != models.BoardSize {
+	if len(board) != BoardSize {
 		return false
 	}
-	for r := 0; r < models.BoardSize; r++ {
-		if len(board[r]) != models.BoardSize {
+	for r := 0; r < BoardSize; r++ {
+		if len(board[r]) != BoardSize {
 			return false
 		}
 	}
@@ -82,33 +80,33 @@ func isValidShape(board [][]int) bool {
 }
 
 func winner(board [][]int) int {
-	for r := 0; r < models.BoardSize; r++ {
-		if board[r][0] != models.Empty &&
+	for r := 0; r < BoardSize; r++ {
+		if board[r][0] != Empty &&
 			board[r][0] == board[r][1] &&
 			board[r][1] == board[r][2] {
 			return board[r][0]
 		}
 	}
-	for c := 0; c < models.BoardSize; c++ {
-		if board[0][c] != models.Empty &&
+	for c := 0; c < BoardSize; c++ {
+		if board[0][c] != Empty &&
 			board[0][c] == board[1][c] &&
 			board[1][c] == board[2][c] {
 			return board[0][c]
 		}
 	}
-	if board[0][0] != models.Empty &&
+	if board[0][0] != Empty &&
 		board[0][0] == board[1][1] &&
 		board[1][1] == board[2][2] {
 		return board[0][0]
 	}
-	if board[0][2] != models.Empty &&
+	if board[0][2] != Empty &&
 		board[0][2] == board[1][1] &&
 		board[1][1] == board[2][0] {
 		return board[0][2]
 	}
-	return models.Empty
+	return Empty
 }
 
 func hasWinner(board [][]int) bool {
-	return winner(board) != models.Empty
+	return winner(board) != Empty
 }
